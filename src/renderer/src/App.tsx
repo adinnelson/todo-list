@@ -7,8 +7,10 @@ function App(): React.JSX.Element {
 
   return (
     <>
-      <Todo></Todo>
-      <Versions></Versions>
+      <div className="max-w-2xl m-auto">
+	<Todo></Todo>
+	<Versions></Versions>
+      </div>
     </>
   )
 }
