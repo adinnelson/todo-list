@@ -7,7 +7,6 @@ function App(): React.JSX.Element {
 
   return (
     <>
-      <img alt="logo" className="h-8 w-auto" src={electronLogo} />
       <Todo></Todo>
       <Versions></Versions>
     </>
