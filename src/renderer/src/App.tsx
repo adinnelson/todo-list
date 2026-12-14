@@ -1,14 +1,12 @@
-import Versions from './components/Versions'
 import Todo from './components/Todo'
 
 function App(): React.JSX.Element {
-  // const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
+  // const ipcHandle = (): void => window.electron.ipcRen0derer.send('ping')
 
   return (
     <>
       <div className="max-w-2xl m-auto">
 	<Todo></Todo>
-	<Versions></Versions>
       </div>
     </>
   )
