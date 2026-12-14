@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@utility strike-low {
+    text-decoration-line: underline;
+    text-underline-offset: var(--strike-y, -0.23em);
+    text-decoration-skip-ink: none;
+}
 
 @layer base {
     html {
