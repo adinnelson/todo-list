@@ -24,23 +24,23 @@ function Header( { onAddTask }: HeaderProps ): React.JSX.Element {
   return (
     <>
       <form className="flex flex-nowrap gap-2 mbe-2" onSubmit={ (e) => {
-	  e.preventDefault();
-	  onAddTask(input);
-	  setInput('');
-	}}>
-	<button type="submit" className={ addTaskStyles }>
-	  Add
-	</button>
-	<input
-	  type="text"
-	  placeholder="Add item"
-	  value={ input }
-	  onChange={e => setInput(e.target.value)}
-	  id="new-todo-input"
-	  className={ taskInputStyles }
-	  name="text"
-	  autoComplete="off"
-	/>
+          e.preventDefault();
+          onAddTask(input);
+          setInput('');
+        }}>
+        <button type="submit" className={ addTaskStyles }>
+          Add
+        </button>
+        <input
+          type="text"
+          placeholder="Add item"
+          value={ input }
+          onChange={e => setInput(e.target.value)}
+          id="new-todo-input"
+          className={ taskInputStyles }
+          name="text"
+          autoComplete="off"
+        />
       </form>
     </>
   )
@@ -60,7 +60,7 @@ function TaskItem({ task, onChangeTask }: TaskItemProps): React.JSX.Element {
   return (
     <>
       <li className={ listItemStyles }>
-	<input type="checkbox" onChange={ (e) => onChange(e) } checked={ task.complete } className={ checkboxStyles } /> { task.body }
+        <input type="checkbox" onChange={ (e) => onChange(e) } checked={ task.complete } className={ checkboxStyles } /> { task.body }
       </li>
     </>
   )
@@ -70,7 +70,7 @@ function TaskList({ tasks, onChangeTask }: TaskListProps): React.JSX.Element {
   return (
     <>
       {tasks.map((task: Task) => (
-	<TaskItem key={ task.id } task={ task } onChangeTask={ onChangeTask } />
+        <TaskItem key={ task.id } task={ task } onChangeTask={ onChangeTask } />
       ))}
     </>
   )
@@ -86,10 +86,10 @@ export default function Todo(): React.JSX.Element {
   function handleChangeTask(updatedTask: Task) {
     setTasks(tasks.map((task) => {
       if (task.id !== updatedTask.id) {
-	return task;
+        return task;
       }
       else {
-	return { ...updatedTask };
+        return { ...updatedTask };
       }
     }))
   }
@@ -107,7 +107,7 @@ export default function Todo(): React.JSX.Element {
       <h1 className={ titleStyles }>Todo</h1>
       <Header onAddTask={ addTask } />
       <ul>
-	<TaskList tasks={ tasks } onChangeTask={ handleChangeTask } />
+        <TaskList tasks={ tasks } onChangeTask={ handleChangeTask } />
       </ul>
     </>
   )
