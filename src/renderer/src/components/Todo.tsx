@@ -107,7 +107,7 @@ export default function Todo(): React.JSX.Element {
   
   return (
     <>
-      <h1 className={ titleStyles }>🐍 Todo</h1>
+      <h1 className={ titleStyles }>🎻 Todo</h1>
       <Header onAddTask={ addTask } />
       <TaskList tasks={ tasks } onChangeTask={ handleChangeTask } />
     </>
