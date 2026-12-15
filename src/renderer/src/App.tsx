@@ -6,7 +6,7 @@ function App(): React.JSX.Element {
   return (
     <>
       <div className="max-w-2xl m-auto p-[5%]">
-	<Todo></Todo>
+	<Todo />
       </div>
     </>
   )
