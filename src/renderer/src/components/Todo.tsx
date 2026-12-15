@@ -15,15 +15,15 @@ type TaskListProps = {
   onChangeTask: (updatedTask: Task) => void;
 };
 
-const addTaskStyles = "text-sm border-3 rounded-md px-2 py-0.5 bg-green-300 transition-all hover:bg-green-400 hover:scale-105";
-const taskInputStyles = "border-3 rounded-md px-2 py-0.5 field-sizing-content min-w-2xs max-w-full";
+const addTaskStyles = "text-sm border-2 border-taupe-700 rounded-md px-2.5 py-1 bg-green-300 transition-all hover:bg-green-400 hover:scale-105 hover:drop-mid";
+const taskInputStyles = "bg-mauve-300 rounded-sm px-2 py-1 field-sizing-content min-w-2xs max-w-full";
 
 function Header( { onAddTask }: HeaderProps ): React.JSX.Element {
   const [input, setInput] = useState('');
   
   return (
     <>
-      <form className="flex flex-nowrap gap-2 mbe-2" onSubmit={ (e) => {
+      <form className="flex flex-nowrap gap-2 mbe-3" onSubmit={ (e) => {
           e.preventDefault();
           onAddTask(input);
           setInput('');
@@ -33,7 +33,7 @@ function Header( { onAddTask }: HeaderProps ): React.JSX.Element {
         </button>
         <input
           type="text"
-          placeholder="Add item"
+          placeholder="New item"
           value={ input }
           onChange={e => setInput(e.target.value)}
           id="new-todo-input"
@@ -46,9 +46,10 @@ function Header( { onAddTask }: HeaderProps ): React.JSX.Element {
   )
 }
 
-const listItemStyles = "bg-blue-200 flex items-center has-checked:text-mist-500 has-checked:strike-low";
-const checkboxStyles = `appearance-none bg-red-400 mx-1.5 size-4 border-2 rounded-sm
-transition-all hover:scale-115 checked:bg-green-400 checked:border-green-800 checked:rotate-45`;
+const listItemStyles = "flex py-1 items-center has-checked:text-mist-500 has-checked:strike-low";
+const checkboxStyles = `appearance-none shrink-0 mx-2
+bg-red-400 size-5 border-2 border-mauve-700 rounded-sm
+transition-all hover:scale-115 not-checked:hover:rotate-[-5deg] hover:drop-mid checked:bg-green-400 checked:border-emerald-800 checked:rotate-45`;
 
 function TaskItem({ task, onChangeTask }: TaskItemProps): React.JSX.Element {
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
@@ -69,7 +70,7 @@ function TaskItem({ task, onChangeTask }: TaskItemProps): React.JSX.Element {
 function TaskList({ tasks, onChangeTask }: TaskListProps): React.JSX.Element {
   return (
     <>
-      <ul>
+      <ul className="bg-indigo-200 drop-mid rounded-md border-3 border-stone-600 px-1 py-2 min-h-64 space-y-1.5">
         {tasks.map((task: Task) => (
           <TaskItem key={ task.id } task={ task } onChangeTask={ onChangeTask } />
         ))}
@@ -80,9 +81,9 @@ function TaskList({ tasks, onChangeTask }: TaskListProps): React.JSX.Element {
 
 const testTask: Task = { id: "1", complete: false, body: "Test task" };
 const testTasks: Task[] = [testTask, { id: "2", complete: true, body: "Complete test task" }];
+const titleStyles = "font-serif text-4xl text-purple-700 mb-4 mt-32";
 
 export default function Todo(): React.JSX.Element {
-  const titleStyles = "text-xl text-purple-700 mbe-1";
   const [tasks, setTasks] = useState<Task[]>(testTasks);
 
   function handleChangeTask(updatedTask: Task) {
@@ -106,7 +107,7 @@ export default function Todo(): React.JSX.Element {
   
   return (
     <>
-      <h1 className={ titleStyles }>Todo</h1>
+      <h1 className={ titleStyles }>🐍 Todo</h1>
       <Header onAddTask={ addTask } />
       <TaskList tasks={ tasks } onChangeTask={ handleChangeTask } />
     </>
