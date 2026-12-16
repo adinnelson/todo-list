@@ -16,7 +16,7 @@ type TaskListProps = {
 };
 
 const addTaskStyles = "text-sm border-2 border-taupe-700 rounded-md px-2.5 py-1 bg-green-300 transition-all hover:bg-green-400 hover:scale-105 hover:drop-mid";
-const taskInputStyles = "bg-mauve-300 rounded-sm px-2 py-1 field-sizing-content min-w-2xs max-w-full";
+const taskInputStyles = "bg-mauve-300 rounded-sm px-2 py-1 field-sizing-content min-w-30 max-w-full sm:min-w-2xs";
 
 function Header( { onAddTask }: HeaderProps ): React.JSX.Element {
   const [input, setInput] = useState('');
