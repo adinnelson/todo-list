@@ -6,9 +6,14 @@
     <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
+               script-src 'self' https://accounts.google.com/gsi/client;
+               frame-src https://accounts.google.com/gsi/;
+               connect-src 'self' https://accounts.google.com/gsi/ www.googleapis.com;"
       />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Load Google Identity Services JS library -->
+    <script src="https://accounts.google.com/gsi/client" async></script>
   </head>
 
   <body>

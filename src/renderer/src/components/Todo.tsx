@@ -1,4 +1,7 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useState, useEffect } from "react";
+import sync from "../../../storage/sync";
+
+let syncWithDrive: boolean = false;
 
 type Task = { id:string, complete: boolean, body: string };
 type HeaderProps = {
@@ -79,13 +82,32 @@ function TaskList({ tasks, onChangeTask }: TaskListProps): React.JSX.Element {
   )
 }
 
-const testTask: Task = { id: "1", complete: false, body: "Test task" };
-const testTasks: Task[] = [testTask, { id: "2", complete: true, body: "Complete test task" }];
+function handleSyncBtn(tasks: Task[], setTasks: React.Dispatch<React.SetStateAction<Task[]>>) {
+  syncWithDrive = true;
+
+  const jsonTasks = JSON.stringify(tasks);
+  sync(jsonTasks, overwriteTasksState);
+
+  function overwriteTasksState(jsonData: string) {
+    setTasks(JSON.parse(jsonData));
+  }
+}
+
 const titleStyles = "font-serif text-4xl text-purple-700 mb-4 mt-32";
 
 export default function Todo(): React.JSX.Element {
-  const [tasks, setTasks] = useState<Task[]>(testTasks);
+  const [tasks, setTasks] = useState<Task[]>([]);
 
+  useEffect(() => {
+    // Setup function
+    if (syncWithDrive) {
+      sync(JSON.stringify(tasks), (jsonData: string) => { setTasks(JSON.parse(jsonData)) } );
+    }
+    return () => {
+      // Cleanup function
+    };
+  }, [tasks]);
+  
   function handleChangeTask(updatedTask: Task) {
     setTasks(prev => prev.map((task) => {
       if (task.id !== updatedTask.id) {
@@ -107,6 +129,7 @@ export default function Todo(): React.JSX.Element {
   
   return (
     <>
+      <button type="submit" className="bg-stone-50 border-1 px-2.5 py-1.5 rounded-md" onClick={ () => handleSyncBtn(tasks, setTasks) }>Sync with Google Drive (unstable, experimental)</button>
       <h1 className={ titleStyles }>🎻 Todo</h1>
       <Header onAddTask={ addTask } />
       <TaskList tasks={ tasks } onChangeTask={ handleChangeTask } />
