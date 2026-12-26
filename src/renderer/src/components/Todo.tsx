@@ -18,7 +18,7 @@ type TaskListProps = {
   onChangeTask: (updatedTask: Task) => void;
 };
 
-const addTaskStyles = "text-sm border-2 border-taupe-700 rounded-md px-2.5 py-1 bg-green-300 transition-all hover:bg-green-400 hover:scale-105 hover:drop-mid";
+const addTaskStyles = "text-sm rounded-md px-2.5 py-1 bg-green-300 transition-all hover:bg-green-400 hover:border-green-600 hover:scale-105 hover:drop-mid";
 const taskInputStyles = "bg-mauve-300 rounded-sm px-2 py-1 field-sizing-content min-w-30 max-w-full sm:min-w-2xs";
 
 function Header( { onAddTask }: HeaderProps ): React.JSX.Element {
@@ -73,7 +73,7 @@ function TaskItem({ task, onChangeTask }: TaskItemProps): React.JSX.Element {
 function TaskList({ tasks, onChangeTask }: TaskListProps): React.JSX.Element {
   return (
     <>
-      <ul className="bg-indigo-200 drop-mid rounded-md border-3 border-stone-600 px-1 py-2 min-h-64 space-y-1.5">
+      <ul className="bg-indigo-200 drop-mid rounded-md border-2 border-indigo-300 px-1 py-2 min-h-64 space-y-1.5">
         {tasks.map((task: Task) => (
           <TaskItem key={ task.id } task={ task } onChangeTask={ onChangeTask } />
         ))}
@@ -129,7 +129,7 @@ export default function Todo(): React.JSX.Element {
   
   return (
     <>
-      <button type="submit" className="bg-stone-50 border-1 px-2.5 py-1.5 rounded-md" onClick={ () => handleSyncBtn(tasks, setTasks) }>Sync with Google Drive (unstable, experimental)</button>
+      <button type="submit" className="bg-stone-50 border-1 px-2.5 py-1.5 rounded-md text-gray-800" onClick={ () => handleSyncBtn(tasks, setTasks) }>Sync with Google Drive (unstable, experimental)</button>
       <h1 className={ titleStyles }>🎻 Todo</h1>
       <Header onAddTask={ addTask } />
       <TaskList tasks={ tasks } onChangeTask={ handleChangeTask } />
