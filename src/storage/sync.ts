@@ -1,12 +1,13 @@
 let client: google.accounts.oauth2.TokenClient | null = null;
 let token: string | null = null;
+
 let tasksFileID: string | null = null;
 
+let syncsQueuedCounter: number = 0;
 let syncInProgress: boolean = false;
-let queuedSync: boolean = false;
-
 let syncPromise: Promise<void> | null = null;
 
+/** Creates and stores the oauth2 token client */
 function storeClient(jsonTasks: string, overwriteLocalState: (jsonData: string) => void) {
   // Note: prompt: '' acquires a new token (with a pop-up) without requiring the user to choose their account again
   
@@ -36,18 +37,21 @@ On subsequent syncs:
  */
 async function doSync(jsonTasks: string, overwriteLocalState: (jsonData: string) => void) {
   if (syncInProgress === true) {
-    if (queuedSync == true) return;
-    
-    queuedSync = true;
-    
+    syncsQueuedCounter++;
+    const syncID = syncsQueuedCounter;
+
+    // doSync waits on the previous syncPromise, either the running sync or the latest queued one,
+    // excluding itself because syncPromise is set on the first suspension in an async function.
     await syncPromise;
-    
-    queuedSync = false;
+
+    if (syncID < syncsQueuedCounter) {
+      return; // There is a more recent sync attempt
+    }
   }
 
   syncInProgress = true;
 
-  if (tasksFileID == null) {
+  if (tasksFileID === null) {
     tasksFileID = await getDriveTasksFileID();
     await onFirstSync();
   }
@@ -57,6 +61,7 @@ async function doSync(jsonTasks: string, overwriteLocalState: (jsonData: string)
   
   syncInProgress = false;
 
+  // Return the ID of the first file in Drive, or null
   async function getDriveTasksFileID() {
     const response = await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder", {
       method: "GET",
@@ -76,6 +81,7 @@ async function doSync(jsonTasks: string, overwriteLocalState: (jsonData: string)
     }
   }
 
+  /** Update the tasks JSON in Drive, or create it if it does not exist */
   async function createOrUpdateTasks() {
     console.log("CREATING (or updating existing) FILE");
 
@@ -122,6 +128,7 @@ async function doSync(jsonTasks: string, overwriteLocalState: (jsonData: string)
     return response.json();
   }
 
+  /** Get the tasks stored in Drive and return as text */
   async function getDriveTasksJSON() {
     if (tasksFileID === null) {
       throw new Error ("sync.doSync.getDriveTasksJSON: Tasks file ID is unexpectedly null.");
@@ -143,6 +150,7 @@ async function doSync(jsonTasks: string, overwriteLocalState: (jsonData: string)
     return response.text();
   }
 
+  /** Take two object lists represented as text and combines them into one list naively */
   async function mergeJSONDataStrs(listA: string, listB: string) {
     const listAParsed: any = JSON.parse(listA);
     const listBParsed: any = JSON.parse(listB);
@@ -157,7 +165,7 @@ async function doSync(jsonTasks: string, overwriteLocalState: (jsonData: string)
     return JSON.stringify(combinedList);
   }
 
-  // Runs on first sync instead of createOrUpdateTasks();
+  /** Runs on first sync instead of createOrUpdateTasks(); */
   async function onFirstSync() {
     if (tasksFileID === null) {
       await createOrUpdateTasks();
@@ -189,13 +197,14 @@ async function doSync(jsonTasks: string, overwriteLocalState: (jsonData: string)
   }
 }
 
+/** Given a list of tasks and a function to update local task state, syncs the local and Drive tasks */
 export default function sync(jsonTasks: string, overwriteLocalState: (jsonData: string) => void) {
   // Create client if null
-  if (client == null) {
+  if (client === null) {
     storeClient(jsonTasks, overwriteLocalState);
   }
 
-  if (token == null) {
+  if (token === null) {
     // Runs callback, containing doSync, when token is null
     // NOTE: requestAccessToken() returns immediately, await is not possible without turning it into a promise hence doSync and sync separate.
     client!.requestAccessToken();
@@ -204,8 +213,6 @@ export default function sync(jsonTasks: string, overwriteLocalState: (jsonData: 
     // Runs immediately when token isn't null
     syncPromise = doSync(jsonTasks, overwriteLocalState);
   }
-
-  // console.log(JSON.parse(jsonTasks));
 }
 
 /*
